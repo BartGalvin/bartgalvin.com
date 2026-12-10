@@ -8,6 +8,10 @@
   --color-line: #dddfe4;
 }
 
+:root {
+  color-scheme: light dark;
+}
+
 [data-theme="oxblood"] {
   --color-paper: #faf8f4;
   --color-ink: #252023;
@@ -44,6 +48,34 @@
   --color-line: #d4dccf;
 }
 
+/* Share dark neutrals while keeping each palette's accent. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #15171c;
+    --color-ink: #edf0f7;
+    --color-muted: #adb4c0;
+    --color-accent: #8ba5ff;
+    --color-on-accent: #15171c;
+    --color-line: #343942;
+  }
+
+  [data-theme="oxblood"] {
+    --color-accent: #ee9cae;
+  }
+
+  [data-theme="plum"] {
+    --color-accent: #d7a6c8;
+  }
+
+  [data-theme="navy"] {
+    --color-accent: #8ab8d0;
+  }
+
+  [data-theme="forest"] {
+    --color-accent: #9fc6a7;
+  }
+}
+
 /* School brand colors stay independent of the page palette. */
 @layer components {
   .education-entry[data-school="georgia-tech"] {
@@ -59,5 +91,11 @@
   .education-entry[data-school="brown"] {
     --entry-accent: #4e3629;
     --entry-heading: #4e3629;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .education-entry[data-school] {
+      --entry-heading: color-mix(in srgb, var(--entry-accent), white 45%);
+    }
   }
 }
